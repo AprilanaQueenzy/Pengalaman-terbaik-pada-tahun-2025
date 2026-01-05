@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengalaman Terbaik 2025</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#fbc2eb,#a6c1ee);
+    overflow-x:hidden;
+}
+
+/* HERO */
+.hero{
+    height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    color:white;
+    flex-direction:column;
+}
+
+.hero h1{
+    font-size:3rem;
+    animation:textGlow 2s infinite alternate;
+}
+
+.hero p{
+    margin-top:10px;
+    opacity:.9;
+}
+
+/* SECTION */
+section{
+    max-width:1000px;
+    margin:auto;
+    padding:80px 20px;
+}
+
+/* CARD */
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:50px;
+    box-shadow:0 20px 40px rgba(0,0,0,.15);
+    opacity:0;
+    transform:translateY(60px);
+    transition:1s ease;
+}
+
+.card.show{
+    opacity:1;
+    transform:translateY(0);
+}
+
+.card h2{
+    color:#6a5acd;
+    margin-bottom:15px;
+}
+
+.card p{
+    line-height:1.8;
+    text-align:justify;
+}
+
+/* GALLERY */
+.gallery{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:25px;
+}
+
+.photo{
+    position:relative;
+    overflow:hidden;
+    border-radius:18px;
+    aspect-ratio:16 / 9;   /* ⭐ 16:9 */
+    animation:floating 4s ease-in-out infinite;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;     /* foto tidak gepeng */
+    transition:.6s ease;
+}
+
+
+.photo:hover img{
+    transform:scale(1.2) rotate(2deg);
+    filter:brightness(1.1);
+}
+
+.photo::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(transparent,rgba(0,0,0,.5));
+    opacity:0;
+    transition:.5s;
+}
+
+.photo:hover::after{
+    opacity:1;
+}
+
+/* FOOTER */
+footer{
+    text-align:center;
+    padding:30px;
+    color:white;
+    opacity:.9;
+}
+
+/* ANIMATIONS */
+@keyframes floating{
+    0%{transform:translateY(0);}
+    50%{transform:translateY(-12px);}
+    100%{transform:translateY(0);}
+}
+
+@keyframes textGlow{
+    from{text-shadow:0 0 10px #fff;}
+    to{text-shadow:0 0 25px #ffddff;}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+    <h1>Pengalaman Terbaik 2025</h1>
+    <p>Kenangan yang selalu saya simpan dalam hidup saya</p>
+</div>
+
+<section>
+
+    <div class="card reveal">
+        <h2>✨ Pengalaman terbaik ditahun 2025</h2>
+        <p>
+            Tahun 2025 menjadi tahun penuh perubahan dan pertumbuhan.
+            Saya belajar banyak hal dan bertemu dengan teman teman baru,
+            momen momen yang saya habiskan dengan teman teman saya sangat berharga.
+            Kita berbagi cerita sedih dan senang, bermain bersama dan makan bersama.
+            Saya tidak akan pernah melupakan momen saya bersama dengan teman teman saya.
+        </p>
+    </div>
+
+    <div class="card reveal">
+        <h2>📸 Galeri Kenangan</h2>
+        <p>
+            Setiap foto adalah saksi perjalanan. Tidak hanya gambar,
+            tetapi perasaan, tawa, dan pelajaran di dalamnya.
+        </p>
+
+        <div class="gallery">
+            <div class="photo">
+                <img src="kenangan 1.jpeg">
+            </div>
+            <div class="photo">
+                <img src="kenangan 2.jpeg">
+            </div>
+            <div class="photo">
+                <img src="kenangan 3.jpeg">
+            </div>
+        </div>
+    </div>
+
+    <div class="card reveal">
+        <h2>🌟 Momen yang paling bahagia pada bulan November</h2>
+        <p>
+            Pada bulan november saya menghabiskan banyak waktu dengan teman teman saya,
+            dimulai dari belajar bersama, canda tawa yang kita bagikan bersama dan banyak momen 
+            yang kita lalui bersama. Pada bulan November benar benar hal yang paling membahagiakan buat saya.
+        </p>
+    </div>
+
+</section>
+
+<footer>
+    © 2025 | My Best Experience
+</footer>
+
+<script>
+/* Scroll Reveal Animation */
+const cards = document.querySelectorAll('.reveal');
+
+window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+        const top = card.getBoundingClientRect().top;
+        const trigger = window.innerHeight - 100;
+        if(top < trigger){
+            card.classList.add('show');
+        }
+    });
+});
+</script>
+
+</body>
+</html>
